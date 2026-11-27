@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Izem Coco — Charbon de noix de coco 100 % naturel | Maroc</title>
-<meta name="description" content="Charbon de noix de coco 100 % naturel : longue combustion, sans odeur, très peu de cendres. Boîte de 1 kg, livraison partout au Maroc, paiement à la livraison.">
+<meta name="description" content="Izem Coconut Charcoal : charbon de noix de coco 100 % naturel d'Indonésie. 120 cubes de 20 mm, au moins 2 h de combustion, 1,8 à 2 % de cendres, 7 500 kcal/kg. Boîte de 1 kg, livraison partout au Maroc, paiement à la livraison.">
 <meta name="theme-color" content="#050403">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050403'/%3E%3Cpath d='M16 5c3 5 8 8 8 14a8 8 0 0 1-16 0c0-3 2-5 3-7 1 3 3 4 4 4-1-4-1-8 1-11z' fill='%23d6a63a'/%3E%3C/svg%3E">
 
@@ -26,12 +26,23 @@
   "@context": "https://schema.org",
   "@type": "Product",
   "name": "Izem Coco — Charbon de noix de coco 1 kg",
-  "description": "Charbon de noix de coco 100 % naturel, longue combustion, sans odeur ni goût, très peu de cendres. Pour chicha, barbecue et encens.",
+  "description": "Charbon de noix de coco 100 % naturel d'Indonésie : 120 cubes de 20 x 20 x 20 mm, au moins 2 heures de combustion, 1,8 à 2 % de cendres, 7 500 kcal/kg. Pour chicha, barbecue et encens.",
+  "gtin13": "6927363510012",
+  "countryOfOrigin": { "@type": "Country", "name": "Indonésie" },
   "brand": { "@type": "Brand", "name": "Izem Coco" },
   "image": "https://izem.store/og-izem-coco.jpg",
   "material": "Coque de noix de coco carbonisée",
   "weight": { "@type": "QuantitativeValue", "value": 1, "unitCode": "KGM" },
-  "category": "Charbon naturel"
+  "category": "Charbon naturel",
+  "additionalProperty": [
+    { "@type": "PropertyValue", "name": "Nombre de pièces", "value": "120" },
+    { "@type": "PropertyValue", "name": "Dimensions", "value": "20 x 20 x 20 mm" },
+    { "@type": "PropertyValue", "name": "Cendres", "value": "1,8 – 2 %" },
+    { "@type": "PropertyValue", "name": "Carbone fixe", "value": "79 – 85 %" },
+    { "@type": "PropertyValue", "name": "Matières volatiles", "value": "13 – 15 %" },
+    { "@type": "PropertyValue", "name": "Pouvoir calorifique", "value": "7 500 kcal/kg" },
+    { "@type": "PropertyValue", "name": "Durée de combustion", "value": "Minimum 2 heures" }
+  ]
 }
 </script>
 
@@ -43,7 +54,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Manrope:wght@400;500;700&family=Noto+Kufi+Arabic:wght@500;700&display=swap" rel="stylesheet">
 
 <style>
 :root{
@@ -246,12 +257,37 @@ details[open] summary{color:var(--or-clair)}
 details .rep{padding:0 0 22px;color:#c3baaa;max-width:68ch}
 details .rep p+p{margin-top:10px}
 
+/* Arabe */
+.ar{font-family:'Noto Kufi Arabic',Tahoma,'Segoe UI',sans-serif;direction:rtl;unicode-bidi:isolate}
+.hero .ar-tag{margin:-6px 0 22px;color:var(--or-clair);font-size:clamp(17px,4.6vw,21px);font-weight:700;line-height:1.5;text-align:left}
+.hero .ar-tag small{display:block;font-size:.78em;font-weight:500;color:#d9d0bf}
+
+/* Analyse */
+.analyse{border-top:1px solid var(--ligne)}
+.a-grid{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.a-grid li{padding:20px 18px;border-radius:16px;background:var(--charbon);border:1px solid var(--ligne);display:flex;flex-direction:column;gap:6px}
+.a-grid .val{font-family:var(--titre);font-size:clamp(24px,6.4vw,34px);line-height:1.05;color:var(--or-clair);white-space:nowrap}
+.a-grid .val small{font-size:.5em;letter-spacing:.04em;color:var(--or)}
+.a-grid .nom{font-weight:700;font-size:15px}
+.a-grid .exp{font-size:14px;color:#b7ae9f}
+.a-grid li.phare{grid-column:1/-1;background:linear-gradient(135deg,rgba(214,166,58,.16),var(--charbon) 65%)}
+.a-note{margin-top:14px;font-size:14px;color:var(--cendre)}
+@media (min-width:900px){.a-grid{grid-template-columns:repeat(5,1fr)}.a-grid li.phare{grid-column:auto}}
+
+/* Avertissement */
+.avert{margin-top:28px;max-width:820px;display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px;border-radius:16px;border:1px solid rgba(232,93,42,.5);background:rgba(232,93,42,.08)}
+.avert svg{width:44px;height:44px;color:var(--braise)}
+.avert p{color:#e8d9cc;font-size:15px}
+.avert .ar{margin-top:6px;color:#ffd1bf}
+
 /* Pied de page */
 footer{border-top:1px solid var(--ligne);padding:40px 0 calc(100px + env(safe-area-inset-bottom));color:var(--cendre);font-size:15px}
 footer .wrap{display:grid;gap:14px}
+footer .legal{font-size:14px;line-height:1.7}
+footer .slogan{color:var(--or-clair);font-size:15px}
 footer .marque b{font-size:22px}
 footer a{text-decoration:none;font-weight:700}
-@media (min-width:900px){footer .wrap{grid-template-columns:1fr auto auto;align-items:center;gap:40px}footer{padding-bottom:40px}}
+@media (min-width:900px){footer .wrap{grid-template-columns:1fr 1.3fr 1fr;align-items:start;gap:40px}footer{padding-bottom:40px}}
 
 /* WhatsApp flottant */
 .wa-float{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.45);transition:transform .15s}
@@ -268,6 +304,7 @@ footer a{text-decoration:none;font-weight:700}
     <nav class="nav" aria-label="Navigation principale">
       <a href="#qualites">Qualités</a>
       <a href="#produit">Produit</a>
+      <a href="#analyse">Analyse</a>
       <a href="#carton">Carton pro</a>
       <a href="#usages">Usages</a>
       <a href="#comparatif">Comparatif</a>
@@ -283,14 +320,15 @@ footer a{text-decoration:none;font-weight:700}
     <div class="wrap">
       <div>
         <h1 id="titre-hero"><span class="or">La force du lion,</span> <em class="or">la braise qui dure.</em></h1>
-        <p class="sous">Un charbon de noix de coco qui brûle longtemps, sans odeur ni fumée gênante. Rien que du coco, pour un goût qui reste propre.</p>
+        <p class="ar ar-tag" lang="ar">فحم جوز الهند الطبيعي<small>جودة عالية – احتراق مثالي</small></p>
+        <p class="sous">Un charbon de noix de coco premium d'Indonésie qui brûle au moins 2 heures, sans odeur ni fumée gênante. Rien que du coco, pour un goût qui reste propre.</p>
         <div class="actions">
           <a class="btn btn-or" href="#commande">Commander ma boîte</a>
           <a class="btn btn-ligne" href="#produit">Voir le produit</a>
         </div>
         <ul class="reperes">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg>100 % naturel</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-4 9 4v8l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v8"/></svg>Boîte de 1 kg</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-4 9 4v8l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v8"/></svg>120 cubes · 1 kg</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v.01M18 14.5v.01"/></svg>Paiement à la livraison</li>
         </ul>
       </div>
@@ -310,9 +348,9 @@ footer a{text-decoration:none;font-weight:700}
         </div>
       </div>
       <ul class="q-list">
-        <li><span class="num" aria-hidden="true">01</span><div><h3>Longue combustion</h3><p>Une fois bien allumé, un cube tient environ une heure. Vous rechargez moins souvent.</p></div></li>
-        <li><span class="num" aria-hidden="true">02</span><div><h3>Sans odeur ni goût</h3><p>Pas de produit chimique, pas d'odeur de bois brûlé. Le goût de votre tabac ou de votre viande reste intact.</p></div></li>
-        <li><span class="num" aria-hidden="true">03</span><div><h3>Très peu de cendres</h3><p>Une cendre fine et claire, en petite quantité. Le nettoyage est rapide.</p></div></li>
+        <li><span class="num" aria-hidden="true">01</span><div><h3>Longue combustion</h3><p>Une combustion régulière d'au moins 2 heures, mesurée en laboratoire. Vous rechargez moins souvent.</p></div></li>
+        <li><span class="num" aria-hidden="true">02</span><div><h3>Sans odeur désagréable</h3><p>Pas de produit chimique, pas d'odeur de bois brûlé. Le goût de votre tabac ou de votre viande reste intact.</p></div></li>
+        <li><span class="num" aria-hidden="true">03</span><div><h3>Très peu de cendres</h3><p>Seulement 1,8 à 2 % de cendres, fines et claires. Le nettoyage est rapide.</p></div></li>
         <li><span class="num" aria-hidden="true">04</span><div><h3>100 % naturel</h3><p>Fabriqué uniquement à partir de coques de noix de coco, sans colle chimique ni additif.</p></div></li>
       </ul>
     </div>
@@ -325,17 +363,34 @@ footer a{text-decoration:none;font-weight:700}
       </div>
       <div>
         <h2 class="titre-section or" id="titre-produit">La boîte Izem Coco, 1&nbsp;kg</h2>
-        <p class="chapo">Des cubes réguliers, bien compactés, qui chauffent de façon égale du début à la fin.</p>
+        <p class="chapo">120 cubes réguliers de 20&nbsp;mm, bien compactés, qui donnent une chaleur stable du début à la fin.</p>
         <dl class="fiche">
           <div><dt>Matière</dt><dd>Coques de noix de coco carbonisées</dd></div>
           <div><dt>Composition</dt><dd>100 % coco, liant naturel, sans additif chimique</dd></div>
-          <div><dt>Format</dt><dd>Boîte de 1 kg, cubes</dd></div>
+          <div><dt>Contenu</dt><dd>120 cubes · poids net 1 kg</dd></div>
+          <div><dt>Dimensions</dt><dd>20 × 20 × 20 mm par cube</dd></div>
+          <div><dt>Origine</dt><dd>Produit d'Indonésie, importé par El Faraj de commerce SARL</dd></div>
           <div id="fiche-prix" hidden><dt>Prix</dt><dd></dd></div>
           <div><dt>Usages</dt><dd>Chicha, barbecue, encens et bakhour</dd></div>
           <div><dt>Livraison</dt><dd>Partout au Maroc, paiement à la livraison</dd></div>
         </dl>
         <a class="btn btn-or" href="#commande">Commander</a>
       </div>
+    </div>
+  </section>
+
+  <section class="analyse" id="analyse" aria-labelledby="titre-analyse">
+    <div class="wrap">
+      <h2 class="titre-section or" id="titre-analyse">Les résultats d'analyse</h2>
+      <p class="chapo">Les chiffres imprimés sur chaque boîte. Ce sont eux qui font la différence entre une braise qui dure et une braise qui fume.</p>
+      <ul class="a-grid">
+        <li class="phare"><span class="val">2&nbsp;h <small>MIN.</small></span><span class="nom">Durée de combustion</span><span class="exp">Une braise qui tient toute la session.</span></li>
+        <li><span class="val">7&nbsp;500 <small>KCAL/KG</small></span><span class="nom">Pouvoir calorifique</span><span class="exp">Une chaleur forte et stable.</span></li>
+        <li><span class="val">79–85 <small>%</small></span><span class="nom">Carbone fixe</span><span class="exp">Plus il est élevé, plus la braise dure.</span></li>
+        <li><span class="val">13–15 <small>%</small></span><span class="nom">Matières volatiles</span><span class="exp">Peu de fumée une fois allumé.</span></li>
+        <li><span class="val">1,8–2 <small>%</small></span><span class="nom">Cendres</span><span class="exp">Très peu de résidus à nettoyer.</span></li>
+      </ul>
+      <p class="a-note">Valeurs indiquées sur l'emballage Izem Coconut Charcoal (boîte de 1 kg, 120 cubes de 20 × 20 × 20 mm).</p>
     </div>
   </section>
 
@@ -421,11 +476,11 @@ footer a{text-decoration:none;font-weight:700}
           <caption class="sr">Comparaison entre Izem Coco et le charbon de bois classique</caption>
           <thead><tr><th scope="col">Critère</th><th scope="col" class="nous">Izem Coco</th><th scope="col">Charbon de bois</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Durée</th><td class="nous">Environ 1 h par cube, chaleur régulière</td><td class="eux">30 à 45 min, chaleur qui baisse vite</td></tr>
+            <tr><th scope="row">Durée</th><td class="nous">Au moins 2 h, chaleur régulière</td><td class="eux">30 à 45 min, chaleur qui baisse vite</td></tr>
             <tr><th scope="row">Fumée</th><td class="nous">Presque aucune une fois allumé</td><td class="eux">Fumée épaisse au démarrage</td></tr>
-            <tr><th scope="row">Cendres</th><td class="nous">Peu de cendres, fines et claires</td><td class="eux">Beaucoup de cendres et d'escarbilles</td></tr>
+            <tr><th scope="row">Cendres</th><td class="nous">1,8 à 2 % de cendres, fines et claires</td><td class="eux">Beaucoup de cendres et d'escarbilles</td></tr>
             <tr><th scope="row">Goût</th><td class="nous">Neutre, aucun goût ajouté</td><td class="eux">Goût de bois brûlé ou de produit d'allumage</td></tr>
-            <tr><th scope="row">Origine</th><td class="nous">Coques de noix de coco recyclées</td><td class="eux">Bois coupé, souvent sans traçabilité</td></tr>
+            <tr><th scope="row">Origine</th><td class="nous">Coques de noix de coco d'Indonésie</td><td class="eux">Bois coupé, souvent sans traçabilité</td></tr>
           </tbody>
         </table>
       </div>
@@ -515,7 +570,11 @@ footer a{text-decoration:none;font-weight:700}
         </details>
         <details>
           <summary>Combien de temps dure un cube ?</summary>
-          <div class="rep"><p>Environ une heure une fois bien allumé, selon l'aération et l'usage. Pour une chicha, deux ou trois cubes tiennent toute une session.</p></div>
+          <div class="rep"><p>Au moins 2 heures de combustion selon nos résultats d'analyse, en fonction de l'aération et de l'usage. Pour une chicha, deux ou trois cubes tiennent toute une session.</p></div>
+        </details>
+        <details>
+          <summary>D'où vient le charbon Izem ?</summary>
+          <div class="rep"><p>Il est fabriqué en Indonésie à partir de coques de noix de coco, puis importé au Maroc par El Faraj de commerce SARL. Chaque boîte contient 120 cubes de 20 × 20 × 20 mm, pour un poids net de 1 kg.</p></div>
         </details>
         <details>
           <summary>Livrez-vous dans ma ville ?</summary>
@@ -533,6 +592,13 @@ footer a{text-decoration:none;font-weight:700}
           </div>
         </details>
       </div>
+      <div class="avert" role="note" aria-label="Avertissement">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.3v.01"/></svg>
+        <div>
+          <p><strong>Avertissement :</strong> à utiliser dans un endroit bien aéré. À conserver hors de portée des enfants.</p>
+          <p class="ar" lang="ar"><strong>تحذير:</strong> يُستعمل في مكان جيد التهوية. يُحفظ بعيدًا عن متناول الأطفال.</p>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -540,8 +606,10 @@ footer a{text-decoration:none;font-weight:700}
 <footer>
   <div class="wrap">
     <a class="marque" href="#top" aria-label="Izem Coco, retour en haut"><b class="or">Izem</b><span>COCO</span></a>
-    <p>Commandes et renseignements : <a style="white-space:nowrap" href="tel:+212661701744">+212 661 701 744</a></p>
-    <p>© <span id="annee">2026</span> Izem Coco · Maroc</p>
+    <p class="legal">Commandes : <a style="white-space:nowrap" href="tel:+212661701744">+212 661 701 744</a><br>
+      E-mail : <a href="mailto:myizemking@gmail.com">myizemking@gmail.com</a><br>
+      Produit d'Indonésie · Importé par El Faraj de commerce SARL</p>
+    <p class="slogan">Qualité et sécurité pour votre confort<br><span class="ar" lang="ar">الجودة والأمان لراحتكم</span><br><small style="color:var(--cendre)">© <span id="annee">2026</span> Izem Coco · Maroc</small></p>
   </div>
 </footer>
 
