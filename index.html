@@ -102,8 +102,8 @@ p{margin:0}
 .hero-logo{order:-1;justify-self:center;width:min(64vw,250px);aspect-ratio:1;position:relative}
 .hero-logo img{width:100%;height:100%;object-fit:contain;mix-blend-mode:lighten;
   -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 66%,transparent 84%);mask-image:radial-gradient(circle at 50% 50%,#000 66%,transparent 84%)}
-.hero h1{font-size:clamp(32px,8.8vw,58px);margin-bottom:18px}
-.hero h1 em{font-style:normal;display:block}
+.hero .h1{font-size:clamp(32px,8.8vw,58px);margin-bottom:18px}
+.hero .h1 em{font-style:normal;display:block}
 .hero .sous{font-size:clamp(17px,4.4vw,20px);color:#d9d0bf;max-width:34ch;margin-bottom:28px}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
 .actions .btn{flex:1 1 180px}
@@ -180,7 +180,8 @@ section{padding:72px 0}
 }
 
 /* Vidéos */
-.videos{background:var(--charbon);border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne)}
+.videos{background:var(--charbon);border-bottom:1px solid var(--ligne);padding:36px 0 56px}
+.videos .v-grid{margin-top:22px}
 .v-grid{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 .v-item{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--noir);border:1px solid var(--ligne)}
 .v-item button{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
@@ -195,7 +196,8 @@ section{padding:72px 0}
 .v-plus{margin-top:28px;display:flex}
 .v-plus .btn{flex:1 1 auto}
 @media (min-width:640px){.v-plus .btn{flex:0 0 auto}}
-@media (min-width:900px){.v-grid{grid-template-columns:repeat(4,1fr);gap:20px}}
+@media (min-width:640px){.v-grid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:900px){.v-grid{grid-template-columns:repeat(5,1fr);gap:18px}.videos{padding:56px 0 72px}}
 
 /* Comparatif */
 .tableau{margin-top:34px;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--ligne);border-radius:16px;background:var(--charbon)}
@@ -288,7 +290,7 @@ footer a{text-decoration:none;font-weight:700}
       <a href="#produit">Produit</a>
       <a href="#carton">Carton pro</a>
       <a href="#usages">Usages</a>
-      <a href="/videos/">Vidéos</a>
+      <a href="#videos">Vidéos</a>
       <a href="#comparatif">Comparatif</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -297,16 +299,40 @@ footer a{text-decoration:none;font-weight:700}
 </header>
 
 <main id="contenu">
+  <section class="videos" id="videos" aria-labelledby="titre-videos">
+    <div class="wrap">
+      <h1 class="titre-section or" id="titre-videos">Izem en vidéo</h1>
+      <p class="chapo">Nos 15 vidéos. Appuyez sur une vidéo pour la lancer.</p>
+      <ul class="v-grid">
+        <li class="v-item"><button type="button" data-v="/videos/v/izem_01_revelation" aria-label="Lire la vidéo : Révélation"><img src="/videos/v/izem_01_revelation.jpg" alt="" loading="eager" width="540" height="960"><span class="lire" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="duree">0:10</span><span class="nom">Révélation</span></button></li>
+        <li class="v-item"><button type="button" data-v="/videos/v/izem_02_etui_360" aria-label="Lire la vidéo : Étui 360°"><img src="/videos/v/izem_02_etui_360.jpg" alt="" loading="eager" width="540" height="960"><span class="lire" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="duree">0:10</span><span class="nom">Étui 360°</span></button></li>
+        <li class="v-item"><button type="button" data-v="/videos/v/izem_03_deux_heures" aria-label="Lire la vidéo : Deux heures"><img src="/videos/v/izem_03_deux_heures.jpg" alt="" loading="eager" width="540" height="960"><span class="lire" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="duree">0:10</span><span class="nom">Deux heures</span></button></li>
+        <li class="v-item"><button type="button" data-v="/videos/v/izem_04_quatre_atouts" aria-label="Lire la vidéo : Quatre atouts"><img src="/videos/v/izem_04_quatre_atouts.jpg" alt="" loading="eager" width="540" height="960"><span class="lire" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="duree">0:13</span><span class="nom">Quatre atouts</span></button></li>
+        <li class="v-item"><button type="button" data-v="/videos/v/izem_05_usages" aria-label="Lire la vidéo : Usages"><img src="/videos/v/izem_05_usages.jpg" alt="" loading="lazy" width="540" height="960"><span class="lire" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="duree">0:09</span><span class="nom">Usages</span></button></li>
+        <li class="v-item"><button type="button" data-v="/videos/v/izem_06_en_chiffres" aria-label="Lire la vidéo : En chiffres"><img src="/videos/v/izem_06_en_chiffres.jpg" alt="" loading="lazy" width="540" height="960"><span class="lire" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="duree">0:10</span><span class="nom">En chiffres</span></button></li>
+        <li class="v-item"><button type="button" data-v="/videos/v/izem_07_cent_pour_cent_coco" aria-label="Lire la vidéo : 100 % coco"><img src="/videos/v/izem_07_cent_pour_cent_coco.jpg" alt="" loading="lazy" width="540" height="960"><span class="lire" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="duree">0:09</span><span class="nom">100 % coco</span></button></li>
+        <li class="v-item"><button type="button" data-v="/videos/v/izem_08_glitch_hook" aria-label="Lire la vidéo : Accroche glitch"><img src="/videos/v/izem_08_glitch_hook.jpg" alt="" loading="lazy" width="540" height="960"><span class="lire" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="duree">0:08</span><span class="nom">Accroche glitch</span></button></li>
+        <li class="v-item"><button type="button" data-v="/videos/v/izem_09_visite_etui" aria-label="Lire la vidéo : Visite de l’étui"><img src="/videos/v/izem_09_visite_etui.jpg" alt="" loading="lazy" width="540" height="960"><span class="lire" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="duree">0:13</span><span class="nom">Visite de l’étui</span></button></li>
+        <li class="v-item"><button type="button" data-v="/videos/v/izem_10_feu" aria-label="Lire la vidéo : Feu"><img src="/videos/v/izem_10_feu.jpg" alt="" loading="lazy" width="540" height="960"><span class="lire" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="duree">0:10</span><span class="nom">Feu</span></button></li>
+        <li class="v-item"><button type="button" data-v="/videos/v/izem_11_version_arabe" aria-label="Lire la vidéo : Version arabe"><img src="/videos/v/izem_11_version_arabe.jpg" alt="" loading="lazy" width="540" height="960"><span class="lire" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="duree">0:10</span><span class="nom">Version arabe</span></button></li>
+        <li class="v-item"><button type="button" data-v="/videos/v/izem_12_avant_apres" aria-label="Lire la vidéo : Avant / Après"><img src="/videos/v/izem_12_avant_apres.jpg" alt="" loading="lazy" width="540" height="960"><span class="lire" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="duree">0:10</span><span class="nom">Avant / Après</span></button></li>
+        <li class="v-item"><button type="button" data-v="/videos/v/izem_13_bon_usage" aria-label="Lire la vidéo : Bon usage"><img src="/videos/v/izem_13_bon_usage.jpg" alt="" loading="lazy" width="540" height="960"><span class="lire" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="duree">0:10</span><span class="nom">Bon usage</span></button></li>
+        <li class="v-item"><button type="button" data-v="/videos/v/izem_14_commander" aria-label="Lire la vidéo : Commander"><img src="/videos/v/izem_14_commander.jpg" alt="" loading="lazy" width="540" height="960"><span class="lire" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="duree">0:09</span><span class="nom">Commander</span></button></li>
+        <li class="v-item"><button type="button" data-v="/videos/v/izem_15_le_lion" aria-label="Lire la vidéo : Le lion"><img src="/videos/v/izem_15_le_lion.jpg" alt="" loading="lazy" width="540" height="960"><span class="lire" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="duree">0:10</span><span class="nom">Le lion</span></button></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="hero" id="top" aria-labelledby="titre-hero" style="padding:0">
     <canvas id="braises" aria-hidden="true"></canvas>
     <div class="wrap">
       <div>
-        <h1 id="titre-hero"><span class="or">La force du lion,</span> <em class="or">la braise qui dure.</em></h1>
+        <h2 id="titre-hero" class="h1"><span class="or">La force du lion,</span> <em class="or">la braise qui dure.</em></h2>
         <p class="sous">Un charbon de noix de coco qui brûle longtemps, sans odeur ni fumée gênante. Rien que du coco, pour un goût qui reste propre.</p>
         <div class="actions">
           <a class="btn btn-or" href="#commande">Commander ma boîte</a>
           <a class="btn btn-ligne" href="#produit">Voir le produit</a>
-          <a class="btn btn-ligne" href="/videos/">Nos vidéos</a>
+          <a class="btn btn-ligne" href="#videos">Nos vidéos</a>
         </div>
         <ul class="reperes">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19l7-7"/></svg>100 % naturel</li>
@@ -429,20 +455,6 @@ footer a{text-decoration:none;font-weight:700}
           <div><h3>Encens et bakhour</h3><p>Une chaleur douce qui libère le parfum du bakhour, de l'oud ou de l'encens sans le couvrir.</p></div>
         </li>
       </ul>
-    </div>
-  </section>
-
-  <section class="videos" id="videos" aria-labelledby="titre-videos">
-    <div class="wrap">
-      <h2 class="titre-section or" id="titre-videos">Izem en vidéo</h2>
-      <p class="chapo">La boîte, la braise et le lion, en quelques secondes. Appuyez sur une vidéo pour la lancer.</p>
-      <ul class="v-grid">
-        <li class="v-item"><button type="button" data-v="/videos/v/izem_01_revelation" aria-label="Lire la vidéo : Révélation"><img src="/videos/v/izem_01_revelation.jpg" alt="" loading="lazy" width="540" height="960"><span class="lire" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="duree">0:10</span><span class="nom">Révélation</span></button></li>
-        <li class="v-item"><button type="button" data-v="/videos/v/izem_02_etui_360" aria-label="Lire la vidéo : Étui 360°"><img src="/videos/v/izem_02_etui_360.jpg" alt="" loading="lazy" width="540" height="960"><span class="lire" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="duree">0:10</span><span class="nom">Étui 360°</span></button></li>
-        <li class="v-item"><button type="button" data-v="/videos/v/izem_10_feu" aria-label="Lire la vidéo : Feu"><img src="/videos/v/izem_10_feu.jpg" alt="" loading="lazy" width="540" height="960"><span class="lire" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="duree">0:10</span><span class="nom">Feu</span></button></li>
-        <li class="v-item"><button type="button" data-v="/videos/v/izem_12_avant_apres" aria-label="Lire la vidéo : Avant / Après"><img src="/videos/v/izem_12_avant_apres.jpg" alt="" loading="lazy" width="540" height="960"><span class="lire" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="duree">0:10</span><span class="nom">Avant / Après</span></button></li>
-      </ul>
-      <div class="v-plus"><a class="btn btn-or" href="/videos/">Voir les 15 vidéos</a></div>
     </div>
   </section>
 
