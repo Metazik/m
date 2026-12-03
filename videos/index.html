@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Izem — 15 vidéos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Amiri&display=swap" rel="stylesheet">
+<style>
+/* VOICE: luxe, calme, sûr de lui — l'univers du pack noir profond & or.
+   IDEA: la page se comporte comme l'étui ouvert : un écrin noir à filet doré qui présente les films.
+   PICTURE: le lion doré en tête, puis le mur de 15 vidéos verticales, une lecture plein écran.
+   COLOUR and TYPE: noir #070605, or #ecba3a, crème #eee9de ; Cormorant pour les titres, Jost pour le texte, Amiri pour l'arabe.
+   LAYOUT: en-tête centré façon face avant, filtres, grille 9:16 fluide, lecteur en surcouche avec précédent / suivant. */
+:root{color-scheme:dark;--bg:#070605;--panel:#110e09;--ink:#eee9de;--mute:#a59d8c;--gold:#ecba3a;--gold-l:#ffe082;--line:#5a4314}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(70% 45% at 50% 0%,#2a1d07 0%,transparent 70%)}
+.band{position:relative;padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{text-align:center;padding-bottom:12px}
+.frame{border:1px solid var(--line);outline:1px solid #2c210a;outline-offset:8px;padding:clamp(24px,4vw,48px) 16px clamp(20px,3vw,36px);max-width:760px;margin:8px auto 0}
+.lion{width:clamp(180px,30vw,260px);height:auto;display:block;margin:0 auto 6px;mix-blend-mode:screen}
+h1{font:600 clamp(36px,6vw,52px)/1.05 "Cormorant Garamond",serif;color:var(--gold);margin:4px 0 8px;text-wrap:balance}
+.sub{color:var(--mute);margin:0 auto;max-width:52ch}
+.ar{font-family:Amiri,serif;color:var(--gold);font-size:22px;margin:10px 0 0}
+.dia{display:flex;align-items:center;justify-content:center;gap:14px;margin:18px 0 4px}
+.dia i{display:block;width:80px;height:1px;background:var(--gold);opacity:.7}.dia b{width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px 0 0}
+.chips button{font:500 15px Jost,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--gold);color:#120d03;border-color:var(--gold)}
+.chips button:focus-visible,.card:focus-visible,.pl button:focus-visible{outline:2px solid var(--gold-l);outline-offset:3px}
+.count{color:var(--mute);font-size:14px;text-align:center;margin:14px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,44vw),1fr));gap:clamp(12px,2vw,22px);list-style:none;padding:0;margin:0}
+.card{display:block;width:100%;text-align:left;background:var(--panel);border:1px solid #2a2012;border-radius:12px;padding:0;color:inherit;cursor:pointer;overflow:hidden;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.th{position:relative;aspect-ratio:9/16;background:#000}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.th .n{position:absolute;top:10px;left:10px;font:600 15px "Cormorant Garamond",serif;color:var(--gold);background:#000a;border:1px solid var(--line);border-radius:999px;padding:1px 10px}
+.th .d{position:absolute;bottom:10px;right:10px;font-size:13px;background:#000b;border-radius:6px;padding:1px 8px;white-space:nowrap}
+.th .p{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;background:#000a;border:1.5px solid var(--gold);display:grid;place-items:center;opacity:.92}
+.th .p::after{content:"";border-left:16px solid var(--gold);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
+.meta{padding:12px 14px 14px}
+.meta h3{font:600 21px/1.15 "Cormorant Garamond",serif;color:var(--gold-l);margin:0 0 4px}
+.meta p{font-size:14px;color:var(--mute);margin:0;line-height:1.4}
+.tag{display:inline-block;margin-top:8px;font-size:13px;color:var(--gold);border:1px solid var(--line);border-radius:6px;padding:0 7px}
+footer{text-align:center;color:var(--mute);font-size:14px;padding-top:8px}
+footer a{color:var(--gold)}
+.pl{position:fixed;inset:0;z-index:10;background:#000e;display:none;align-items:center;justify-content:center;gap:clamp(8px,2vw,28px);padding:16px}
+.pl.on{display:flex}
+.pl .box{display:flex;flex-direction:column;align-items:center;gap:10px;max-height:100%}
+.pl video{height:min(78vh,calc((100vw - 140px)*16/9));max-width:calc(100vw - 32px);aspect-ratio:9/16;background:#000;border:1px solid var(--line);border-radius:10px}
+.pl .cap{text-align:center;max-width:420px}
+.pl .cap h3{font:600 24px/1.1 "Cormorant Garamond",serif;color:var(--gold-l);margin:0}
+.pl .cap p{font-size:14px;color:var(--mute);margin:4px 0 0}
+.pl button{font:500 15px Jost,sans-serif;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#120e07;color:var(--gold);cursor:pointer;font-size:22px;line-height:1}
+.pl .x{position:absolute;top:14px;right:14px}
+@media(max-width:600px){.pl{flex-direction:column}.pl .nav{order:2}.pl .navs{display:flex;gap:16px;order:2}.pl video{height:min(68vh,calc((100vw - 32px)*16/9))}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="frame">
+    <img class="lion" src="lion.jpg" alt="Logo Izem, lion doré" width="300" height="252">
+    <h1>Izem — 15 vidéos verticales</h1>
+    <p class="sub">Charbon de coco, briquettes 100 % coque de noix de coco. Format 9:16 pour Reels, TikTok et Shorts, avec musique.</p>
+    <p class="ar" lang="ar" dir="rtl">فحم جوز الهند الطبيعي</p>
+    <div class="dia"><i></i><b></b><i></i></div>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filtrer les vidéos"></div>
+  <p class="count" id="count"></p>
+</header>
+<main class="band" style="padding-top:12px">
+  <div class="wrap"><ul class="grid" id="grid"></ul></div>
+</main>
+<footer class="band"><a href="/">← Retour sur izem.store</a> · +212 661 107 744</footer>
+
+<div class="pl" id="pl" role="dialog" aria-modal="true" aria-label="Lecteur vidéo">
+  <button class="x" id="x" aria-label="Fermer">×</button>
+  <button class="nav" id="prev" aria-label="Vidéo précédente">‹</button>
+  <div class="box">
+    <video id="vid" controls playsinline preload="metadata"></video>
+    <div class="cap"><h3 id="ct"></h3><p id="cd"></p></div>
+  </div>
+  <button class="nav" id="next" aria-label="Vidéo suivante">›</button>
+</div>
+
+<script>
+{
+const V = [
+ ['01','revelation','Révélation','Particules d’or, flash et logo qui brille. « Puissance pure, choix naturel. »','Marque',10],
+ ['02','etui_360','Étui 360°','La boîte en 3D fait un tour complet, avec reflet au sol.','Produit',10],
+ ['03','deux_heures','Deux heures','Compteur et cercle qui se remplit jusqu’à 2 h de combustion.','Atouts',10],
+ ['04','quatre_atouts','Quatre atouts','Quatre cartes avec icônes qui défilent.','Atouts',13],
+ ['05','usages','Usages','Barbecue, chicha, encens : mots percutants, flash et tremblement.','Usages',9],
+ ['06','en_chiffres','En chiffres','120 pièces, cube 20 mm, 1 kg qui tombe en rebondissant.','Atouts',10],
+ ['07','cent_pour_cent_coco','100 % coco','Le « 100% » se remplit d’or liquide.','Atouts',9],
+ ['08','glitch_hook','Accroche glitch','« Ton charbon fume trop ? » puis « Passe à Izem. »','Marque',8],
+ ['09','visite_etui','Visite de l’étui','La caméra parcourt l’étui à plat et zoome sur chaque face.','Produit',13],
+ ['10','feu','Feu','Flammes animées et effet de chaleur sur le logo.','Atouts',10],
+ ['11','version_arabe','Version arabe','Tous les textes en arabe, repris de l’étui.','Arabe',10],
+ ['12','avant_apres','Avant / Après','Écran enfumé balayé par une ligne dorée qui révèle Izem.','Atouts',10],
+ ['13','bon_usage','Bon usage','Les consignes de sécurité de l’étui.','Usages',10],
+ ['14','commander','Commander','La boîte flotte, bouton « Commander », izem.store et numéro.','Produit',9],
+ ['15','le_lion','Le lion','Zoom depuis l’œil du lion, « ⵉⵣⵎ » en tifinagh.','Marque',10]
+];
+const CATS = ['Toutes','Marque','Produit','Atouts','Usages','Arabe'];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const src = v => 'v/izem_' + v[0] + '_' + v[1];
+const grid = document.getElementById('grid'), chips = document.getElementById('chips'), count = document.getElementById('count');
+const pl = document.getElementById('pl'), vid = document.getElementById('vid');
+let cat = 'Toutes', list = V, cur = 0;
+try { const s = localStorage.getItem('izem-cat'); if (CATS.includes(s)) cat = s; } catch (e) {}
+
+function renderChips() {
+  chips.innerHTML = CATS.map(c => '<button type="button" data-c="' + esc(c) + '" aria-pressed="' + (c === cat) + '">' + esc(c) + '</button>').join('');
+}
+function renderGrid() {
+  list = cat === 'Toutes' ? V : V.filter(v => v[4] === cat);
+  grid.innerHTML = list.map((v, i) =>
+    '<li><button class="card" type="button" data-i="' + i + '" aria-label="Lire : ' + esc(v[2]) + '">' +
+    '<div class="th"><img loading="lazy" src="' + src(v) + '.jpg" alt=""><span class="n">' + v[0] + '</span><span class="p"></span><span class="d">0:' + String(v[5]).padStart(2, '0') + '</span></div>' +
+    '<div class="meta"><h3>' + esc(v[2]) + '</h3><p>' + esc(v[3]) + '</p><span class="tag">' + esc(v[4]) + '</span></div></button></li>').join('');
+  count.textContent = list.length + (list.length > 1 ? ' vidéos' : ' vidéo');
+}
+function open(i) {
+  cur = (i + list.length) % list.length;
+  const v = list[cur];
+  vid.poster = src(v) + '.jpg';
+  vid.src = src(v) + '.mp4';
+  document.getElementById('ct').textContent = v[0] + ' · ' + v[2];
+  document.getElementById('cd').textContent = v[3];
+  pl.classList.add('on');
+  const p = vid.play(); if (p) p.catch(() => {});
+}
+function close() { vid.pause(); vid.removeAttribute('src'); vid.load(); pl.classList.remove('on'); }
+
+chips.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  cat = b.dataset.c; try { localStorage.setItem('izem-cat', cat); } catch (e) {}
+  renderChips(); renderGrid();
+});
+grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) open(+c.dataset.i); });
+document.getElementById('x').addEventListener('click', close);
+document.getElementById('prev').addEventListener('click', () => open(cur - 1));
+document.getElementById('next').addEventListener('click', () => open(cur + 1));
+pl.addEventListener('click', e => { if (e.target === pl) close(); });
+vid.addEventListener('ended', () => open(cur + 1));
+document.addEventListener('keydown', e => {
+  if (!pl.classList.contains('on')) return;
+  if (e.key === 'Escape') close();
+  if (e.key === 'ArrowRight') open(cur + 1);
+  if (e.key === 'ArrowLeft') open(cur - 1);
+});
+renderChips(); renderGrid();
+}
+</script>
+</body>
+</html>
