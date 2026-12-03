@@ -179,6 +179,24 @@ section{padding:72px 0}
   .u-list svg{width:84px;height:84px}
 }
 
+/* Vidéos */
+.videos{background:var(--charbon);border-top:1px solid var(--ligne);border-bottom:1px solid var(--ligne)}
+.v-grid{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.v-item{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:var(--noir);border:1px solid var(--ligne)}
+.v-item button{all:unset;cursor:pointer;position:absolute;inset:0;display:block}
+.v-item button:focus-visible{outline:3px solid var(--or-clair);outline-offset:-3px}
+.v-item img,.v-item video{width:100%;height:100%;object-fit:cover;display:block}
+.v-item img{transition:transform .35s ease}
+.v-item button:hover img{transform:scale(1.04)}
+.v-item .lire{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:linear-gradient(180deg,#f4d27a,#d6a63a 60%,#b98a2c);color:#1a1205;display:grid;place-items:center;box-shadow:0 6px 24px -6px rgba(0,0,0,.7)}
+.v-item .lire svg{width:22px;height:22px;margin-left:3px}
+.v-item .nom{position:absolute;left:0;right:0;bottom:0;padding:28px 12px 12px;background:linear-gradient(0deg,rgba(5,4,3,.92),transparent);font-weight:700;font-size:15px;color:var(--ivoire)}
+.v-item .duree{position:absolute;top:10px;right:10px;padding:2px 8px;border-radius:999px;background:rgba(5,4,3,.7);font-size:12px;color:var(--ivoire)}
+.v-plus{margin-top:28px;display:flex}
+.v-plus .btn{flex:1 1 auto}
+@media (min-width:640px){.v-plus .btn{flex:0 0 auto}}
+@media (min-width:900px){.v-grid{grid-template-columns:repeat(4,1fr);gap:20px}}
+
 /* Comparatif */
 .tableau{margin-top:34px;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--ligne);border-radius:16px;background:var(--charbon)}
 table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
@@ -411,6 +429,20 @@ footer a{text-decoration:none;font-weight:700}
           <div><h3>Encens et bakhour</h3><p>Une chaleur douce qui libère le parfum du bakhour, de l'oud ou de l'encens sans le couvrir.</p></div>
         </li>
       </ul>
+    </div>
+  </section>
+
+  <section class="videos" id="videos" aria-labelledby="titre-videos">
+    <div class="wrap">
+      <h2 class="titre-section or" id="titre-videos">Izem en vidéo</h2>
+      <p class="chapo">La boîte, la braise et le lion, en quelques secondes. Appuyez sur une vidéo pour la lancer.</p>
+      <ul class="v-grid">
+        <li class="v-item"><button type="button" data-v="/videos/v/izem_01_revelation" aria-label="Lire la vidéo : Révélation"><img src="/videos/v/izem_01_revelation.jpg" alt="" loading="lazy" width="540" height="960"><span class="lire" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="duree">0:10</span><span class="nom">Révélation</span></button></li>
+        <li class="v-item"><button type="button" data-v="/videos/v/izem_02_etui_360" aria-label="Lire la vidéo : Étui 360°"><img src="/videos/v/izem_02_etui_360.jpg" alt="" loading="lazy" width="540" height="960"><span class="lire" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="duree">0:10</span><span class="nom">Étui 360°</span></button></li>
+        <li class="v-item"><button type="button" data-v="/videos/v/izem_10_feu" aria-label="Lire la vidéo : Feu"><img src="/videos/v/izem_10_feu.jpg" alt="" loading="lazy" width="540" height="960"><span class="lire" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="duree">0:10</span><span class="nom">Feu</span></button></li>
+        <li class="v-item"><button type="button" data-v="/videos/v/izem_12_avant_apres" aria-label="Lire la vidéo : Avant / Après"><img src="/videos/v/izem_12_avant_apres.jpg" alt="" loading="lazy" width="540" height="960"><span class="lire" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span><span class="duree">0:10</span><span class="nom">Avant / Après</span></button></li>
+      </ul>
+      <div class="v-plus"><a class="btn btn-or" href="/videos/">Voir les 15 vidéos</a></div>
     </div>
   </section>
 
@@ -725,6 +757,24 @@ var WHATSAPP = "212660984085";   // Numéro WhatsApp, format international sans 
     ok.classList.add("vu");
     var w = window.open(url, "_blank");
     if (w) { try { w.opener = null; } catch (err) {} } else { window.location.href = url; }
+  });
+})();
+/* Vidéos de l'accueil : chargées seulement au clic */
+(function () {
+  "use strict";
+  var boutons = document.querySelectorAll(".v-item button[data-v]");
+  Array.prototype.forEach.call(boutons, function (b) {
+    b.addEventListener("click", function () {
+      Array.prototype.forEach.call(document.querySelectorAll(".v-item video"), function (v) { v.pause(); });
+      var v = document.createElement("video");
+      v.src = b.getAttribute("data-v") + ".mp4";
+      v.poster = b.getAttribute("data-v") + ".jpg";
+      v.controls = true; v.playsInline = true; v.preload = "auto";
+      v.setAttribute("playsinline", "");
+      v.setAttribute("aria-label", b.getAttribute("aria-label").replace("Lire la vidéo : ", "Vidéo : "));
+      b.parentNode.replaceChild(v, b);
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    });
   });
 })();
 </script>
